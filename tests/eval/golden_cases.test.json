@@ -1,0 +1,27 @@
+[
+  {
+    "name": "lookup_patient_and_slots",
+    "data": [
+      {
+        "query": "Please look up synthetic patient PAT-1001 and check primary care slots at Northside Community Clinic on 2026-12-16.",
+        "expected_tool_use": [
+          {
+            "tool_name": "lookup_synthetic_patient_profile",
+            "tool_input": {
+              "patient_id": "PAT-1001"
+            }
+          },
+          {
+            "tool_name": "search_clinic_slot_availability",
+            "tool_input": {
+              "clinic_name": "Northside Community Clinic",
+              "specialty": "primary_care",
+              "preferred_date": "2026-12-16"
+            }
+          }
+        ],
+        "reference": "Jordan Rivera (PAT-1001) has primary care slots available at Northside Community Clinic on 2026-12-16 at 09:00 and 11:30."
+      }
+    ]
+  }
+]

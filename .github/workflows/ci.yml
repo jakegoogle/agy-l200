@@ -1,0 +1,36 @@
+name: MediTrack CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run deterministic unit tests
+        run: pytest tests/test_unit.py -v
+
+      - name: Run ADK golden evaluation suite (when API key is configured)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          if [ -n "$GOOGLE_API_KEY" ]; then
+            pytest tests/eval/test_agent_eval.py -v
+          else
+            echo "Skipping live LLM evals: GOOGLE_API_KEY secret not configured."
+          fi
